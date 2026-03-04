@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Coloring Fun</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(-45deg, #ffb3ba, #bae1ff, #baffc9, #ffffba);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      padding: 20px;
+    }
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    canvas {
+      border: 3px solid #333;
+      border-radius: 15px;
+      background: white;
+      cursor: crosshair;
+    }
+    .tools {
+      margin: 15px 0;
+    }
+    button {
+      padding: 8px 15px;
+      margin: 5px;
+      border-radius: 10px;
+      border: none;
+      background: #ff6b6b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input[type="color"], input[type="range"] {
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎨 Coloring Fun</h1>
+
+<div class="tools">
+  <label>Brush Color: <input type="color" id="colorPicker" value="#ff0000"></label>
+  <label>Brush Size: <input type="range" id="brushSize" min="1" max="20" value="5"></label>
+  <button onclick="clearCanvas()">Clear</button>
+</div>
+
+<canvas id="canvas" width="600" height="400"></canvas>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let painting = false;
+let brushColor = document.getElementById('colorPicker').value;
+let brushSize = document.getElementById('brushSize').value;
+
+// Update brush color
+document.getElementById('colorPicker').addEventListener('input', e => {
+  brushColor = e.target.value;
+});
+
+// Update brush size
+document.getElementById('brushSize').addEventListener('input', e => {
+  brushSize = e.target.value;
+});
+
+// Start painting
+canvas.addEventListener('mousedown', () => painting = true);
+canvas.addEventListener('mouseup', () => painting = false);
+canvas.addEventListener('mouseleave', () => painting = false);
+
+// Paint on canvas
+canvas.addEventListener('mousemove', draw);
+
+function draw(e) {
+  if(!painting) return;
+  ctx.fillStyle = brushColor;
+  ctx.beginPath();
+  ctx.arc(e.offsetX, e.offsetY, brushSize, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// Clear canvas
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+</script>
+
+</body>
+</html>
